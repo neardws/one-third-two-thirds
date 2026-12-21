@@ -17,7 +17,11 @@ Changing the caps gives two further families with limits $\gamma<\beta<\alpha$, 
 
 These are upper bounds on the balance constant of width-two posets. **They say nothing new about the 1/3–2/3 conjecture itself.**
 
-**论文：** Neil Xu，《Small Balance Constants for Width-Two Posets》，2026 年 10 月，[PDF](paper/note.pdf)。构造了宽度 2 偏序族，平衡常数极限 α ≈ 0.348843459593420，另有 β、γ 两族和一个 248 元例子，都低于此前已发表的最小精确值；α 族用 Lean 4 完整形式化。结果只是平衡常数上界的改进，**不涉及 1/3–2/3 猜想本身的证明。**
+Subsequently, Zi Ye determined the exact infimum for the same width-two class:
+$$\delta_2^\dagger=\lambda=\frac{10999528681-3105\sqrt{433}}{31531330288}=0.3488423726391748\ldots,$$
+which lies about $1.087\times10^{-6}$ below $\gamma$ and $\delta(P^\dagger)$, and lies in $\mathbb Q(\sqrt{433})\neq\mathbb Q(\sqrt{6697})$. This settles the paper’s Section 7 open question in the negative. See Ye’s [Zenodo preprint](https://doi.org/10.5281/zenodo.25435625) (Version 1.0.0, Theorem 1.1 and Corollary 1.3) and [Lean 4 formalization](https://github.com/yeezy888/width-two-balance/tree/v1.0.0) (`lean/Balance/Statement.lean`, `Statement.optimal`). The note records this identification as Ye’s result, citing that preprint and formalization.
+
+**论文：** Neil Xu，《Small Balance Constants for Width-Two Posets》，2026 年 10 月，[PDF](paper/note.pdf)。构造了宽度 2 偏序族，平衡常数极限 α ≈ 0.348843459593420，另有 β、γ 两族和一个 248 元例子，都低于此前已发表的最小精确值；α 族用 Lean 4 完整形式化。结果只是平衡常数上界的改进，**不涉及 1/3–2/3 猜想本身的证明。** 此后 Zi Ye 确定了同一宽度 2 类的精确下确界 δ₂† = λ ≈ 0.3488423726391748，见其 [Zenodo 预印本](https://doi.org/10.5281/zenodo.25435625) 与 [Lean 4 形式化](https://github.com/yeezy888/width-two-balance/tree/v1.0.0)；该值不属于 ℚ(√6697)，从而否定地解决了论文第 7 节的开放问题。
 
 ```bibtex
 @misc{Xu2026balance,
@@ -98,6 +102,7 @@ The 1/3–2/3 conjecture (Kislitsyn 1968, Fredman 1975, Linial 1984) says δ(P) 
 ## Novelty statement (honest)
 - The class of posets (broken ladders) is Peczarski's; nothing structural here is new.
 - Our values are lower than every value in Peczarski's 2017/2019 table. The literature check for the paper (including Chen 2018 and Sah 2021) found no smaller published exact value; the paper's families improve these further (see the Paper section above).
+- Subsequently, Zi Ye determined the exact infimum $\delta_2^\dagger=\lambda$ for the same width-two class; see his [Zenodo preprint](https://doi.org/10.5281/zenodo.25435625) and [Lean 4 repository](https://github.com/yeezy888/width-two-balance/tree/v1.0.0). That later determination is Ye's result, recorded here for completeness.
 - The improvement concerns only the width of the gap above 1/3. **Nothing about the 1/3–2/3 conjecture itself is resolved.**
 
 ## Reproduce
@@ -131,7 +136,7 @@ Figures: `figures/` (δ histogram, width-2 minimum vs n, SA best vs β, Hasse di
 2. 宽度 2 不可拆层偏序的最小 δ 见上表，n ≤ 20 的最小值是 n=17 的 1304/3737。
 3. 找到一批 δ 低于 Sah β ≈ 0.348843467 的缺横档梯子（53 元起），最好的 80 元例子 δ ≈ 0.348843459606，比 Peczarski 表中最好值（50 元，≈ 0.348843460426）低约 8.2×10⁻¹⁰。
 
-**新颖性说明。** 这类偏序（缺横档梯子）是 Peczarski 定义的，结构上没有新东西；数值低于他论文表中的所有值；论文中核对了此后的文献（包括 Chen 2018、Sah 2021），没有发现更小的已发表精确值，论文中的族又进一步改进了这些数值（见最上方论文一节）；结果仍高于 0.348843，没有推翻他的空隙猜想。**1/3–2/3 猜想本身没有任何进展。**
+**新颖性说明。** 这类偏序（缺横档梯子）是 Peczarski 定义的，结构上没有新东西；数值低于他论文表中的所有值；论文中核对了此后的文献（包括 Chen 2018、Sah 2021），没有发现更小的已发表精确值，论文中的族又进一步改进了这些数值（见最上方论文一节）；结果仍高于 0.348843，没有推翻他的空隙猜想。此后 Zi Ye 确定了同一宽度 2 类的精确下确界 δ₂† = λ，见其 [Zenodo 预印本](https://doi.org/10.5281/zenodo.25435625) 与 [Lean 4 仓库](https://github.com/yeezy888/width-two-balance/tree/v1.0.0)；这一后来的确定属于 Ye 的结果，此处仅作记录。**1/3–2/3 猜想本身没有任何进展。**
 
 **复现。** 见上方 Reproduce 一节。详细中文报告在 `docs/`。
 
@@ -149,6 +154,7 @@ License: MIT.
 | α（broken-rung ladder） | (115713181619 − 36√6697)/331705168868 ≈ 0.348843459593420 | 族 familyOrder m | **Lean 4 完整证明**（δ = N_m/E_m 对所有 m，且 δ → α） |
 | β（非对称端帽） | ≈ 0.34884345959285371889 | n = 248 + 20m | 计算机证书（顶端对为唯一最大者） |
 | γ（symleft） | β − γ ≈ 8.2479e-15 | n = 248 + 20m | 计算机证书（2056 个情形），尚未 Lean 化 |
+| λ = δ₂†（Zi Ye） | (10999528681 − 3105√433)/31531330288 ≈ 0.3488423726391748 | 下确界，不被取到 | Ye 的预印本与 Lean 4 形式化 v1.0.0 |
 
 目录：
 - `lean/`：α 族 Lean 证明。主定理在 `OneThird/Balance7.lean`：`delta_eq_ratio`、`delta_tendsto`。附公理审计（`axioms7.log`、`audit7.json`）与报告（`REPORT7.md`、`BUILD_STATUS7.md`）。只依赖 `propext`、`Classical.choice`、`Quot.sound`，无 `sorry`/`native_decide`。
@@ -166,6 +172,6 @@ lake build
 完整的干净环境复现（构建 + 公理审计 + 证书检查）见 [REPRODUCE.md](REPRODUCE.md)，一键脚本 `scripts/reproduce_lean.sh`。
 
 ### English summary
-This does **not** prove the 1/3–2/3 conjecture. It improves the known upper construction for the balance constant: width-2 families with limiting δ below Sah's 2021 value ≈0.3488434674. The α family (limit (115713181619−36√6697)/331705168868) is fully formalized in Lean 4 (v4.35.0, Mathlib 56a00585; `cd lean && lake build`); the β (n=248+20m) and γ/symleft families are computer-certified, with γ < β < α.
+This does **not** prove the 1/3–2/3 conjecture. It improves the known upper construction for the balance constant: width-2 families with limiting δ below Sah's 2021 value ≈0.3488434674. The α family (limit (115713181619−36√6697)/331705168868) is fully formalized in Lean 4 (v4.35.0, Mathlib 56a00585; `cd lean && lake build`); the β (n=248+20m) and γ/symleft families are computer-certified, with γ < β < α. Subsequently, Zi Ye determined the exact infimum δ₂† = λ = (10999528681−3105√433)/31531330288 ≈ 0.3488423726391748; see his [Zenodo preprint](https://doi.org/10.5281/zenodo.25435625) and [Lean 4 repository](https://github.com/yeezy888/width-two-balance/tree/v1.0.0).
 
 Clean-environment reproduction (build, full axiom audit, certificate checks): see [REPRODUCE.md](REPRODUCE.md) and `scripts/reproduce_lean.sh`.

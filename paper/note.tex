@@ -49,7 +49,7 @@ For a finite poset $P$ that is not a chain, the balance constant $\delta(P)$ is 
 \[
 \delta(P_m)=\frac{N_m}{E_m}\longrightarrow \alpha=\frac{115713181619-36\sqrt{6697}}{331705168868}\approx 0.348843459593420.
 \]
-Changing the caps gives two further families with limits $\gamma<\beta<\alpha$, and a finite $248$-element example $P^\dagger$ with $\delta(P^\dagger)<\gamma$. Every finite member of the three families, their three limits, and $P^\dagger$ lie strictly below the smallest previously published exact value known to us, $c_P\approx0.3488434604$ (Peczarski's $50$-element ladder), hence below Sah's constant $\sigma_{\mathrm S}$. The identity $\delta(P_m)=N_m/E_m$ for every $m$, starting from the generating relations of $P_m$, and the limit $\alpha$ are formalized in Lean~4 with Mathlib (standard axioms only). The families $\beta,\gamma$ are proved by exact rational-arithmetic certificates that are not formalized. The results are upper bounds on $\deltadag$; they say nothing new about the $1/3$--$2/3$ conjecture itself.
+Changing the caps gives two further families with limits $\gamma<\beta<\alpha$, and a finite $248$-element example $P^\dagger$ with $\delta(P^\dagger)<\gamma$. Every finite member of the three families, their three limits, and $P^\dagger$ lie strictly below the smallest previously published exact value known to us, $c_P\approx0.3488434604$ (Peczarski's $50$-element ladder), hence below Sah's constant $\sigma_{\mathrm S}$. The identity $\delta(P_m)=N_m/E_m$ for every $m$, starting from the generating relations of $P_m$, and the limit $\alpha$ are formalized in Lean~4 with Mathlib (standard axioms only). The families $\beta,\gamma$ are proved by exact rational-arithmetic certificates that are not formalized. The results are upper bounds on $\deltadag$; they say nothing new about the $1/3$--$2/3$ conjecture itself. Subsequently, Zi Ye determined the exact infimum $\deltadag=\lambda$~\cite{Ye26}.
 \end{abstract}
 
 \maketitle
@@ -119,7 +119,15 @@ Together with Proposition~\ref{prop:dagger},
 \[
 \deltadag\le\delta(P^\dagger)<\gamma<\beta<\alpha<c_P<\sigma_{\mathrm S}.
 \]
-This is an upper bound on $\deltadag$, not on $\delta^*$ (which satisfies $\delta^*\le1/3$). Since the families are indecomposable (Lemma~\ref{lem:wdag}), every finite balance constant is rational, and $\alpha,\beta,\gamma$ are irrational, the three limits are genuine accumulation points of $\{\delta(P):P\in\Wdag\}$ (Section~\ref{sec:disc}). The constants are compared in Table~\ref{tab:constants}. All decimals were recomputed from the exact expressions with \texttt{mpmath} at $60$ significant digits. Code and certificates are pinned to commit \texttt{\pin} of~\cite{repo} (Appendix~\ref{app:repro}).
+This is an upper bound on $\deltadag$, not on $\delta^*$ (which satisfies $\delta^*\le1/3$). Subsequently, Zi Ye determined the exact infimum~\cite[Theorem~1.1 and Corollary~1.3]{Ye26}:
+\[
+\deltadag=\lambda=\frac{10999528681-3105\sqrt{433}}{31531330288}=0.3488423726391748\ldots,
+\]
+with a Lean~4 formalization of the sharp threshold (\texttt{Statement.optimal} in the v1.0.0 release of~\cite{Ye26}). The same preprint records that every finite member of $\Wdag$ satisfies $\delta(P)>\lambda$, so the infimum is not attained. Combined with the constructions of this note, one therefore has
+\[
+\lambda=\deltadag<\delta(P^\dagger)<\gamma<\beta<\alpha<c_P<\sigma_{\mathrm S}.
+\]
+The value $\lambda$ lies about $1.087\times10^{-6}$ below $\gamma$ and $\delta(P^\dagger)$, and $\lambda\in\mathbb{Q}(\sqrt{433})$. Since $433$ is prime and $6697=37\cdot181$, one has $\mathbb{Q}(\sqrt{433})\ne\mathbb{Q}(\sqrt{6697})$, so $\lambda\notin\mathbb{Q}(\sqrt{6697})$. The eight-step period transfer matrix in~\cite{Ye26} has trace $63$, determinant $18$, and discriminant $63^2-4\cdot18=9\cdot433$. This identification of $\deltadag$ is due to Ye's preprint and Lean~4 formalization~\cite{Ye26}. Since the families are indecomposable (Lemma~\ref{lem:wdag}), every finite balance constant is rational, and $\alpha,\beta,\gamma$ are irrational, the three limits are genuine accumulation points of $\{\delta(P):P\in\Wdag\}$ (Section~\ref{sec:disc}). The constants are compared in Table~\ref{tab:constants}. All decimals were recomputed from the exact expressions with \texttt{mpmath} at $60$ significant digits. Code and certificates are pinned to commit \texttt{\pin} of~\cite{repo} (Appendix~\ref{app:repro}).
 
 \subsection*{Three questions}
 The note is organized around three questions.
@@ -143,9 +151,10 @@ $\alpha$ & family limit & $0.3488434595934$ & Lean & $8.323\times10^{-10}$ \\
 $\beta$ & family limit & $0.3488434595928537$ & certificate & $5.665\times10^{-13}$ \\
 $\gamma$ & family limit & $0.3488434595928454$ & certificate & $8.248\times10^{-15}$ \\
 $P^\dagger$ & finite, $n{=}248$ & $\gamma-7.724\times10^{-37}$ & exact DP & $7.724\times10^{-37}$ \\
+$\lambda=\deltadag$ & exact infimum & $0.3488423726391748$ & Ye~\cite{Ye26} & $1.087\times10^{-6}$ \\
 \bottomrule
 \end{tabular}}
-\caption{Finite values and family limits relevant to $\deltadag$. Constants are truncated (not rounded) to the digits shown, enough to separate consecutive rows. The last column is the previous row's value minus this row's value, rounded to four significant digits. The entry for $P^\dagger$ is written as $\gamma$ minus that rounded difference: $\gamma$ and $\delta(P^\dagger)$ differ by less than $10^{-36}$ (exact comparison in Appendix~\ref{app:data}). Among published exact numbers, the baseline below Sah's constant is $c_P$.}\label{tab:constants}
+\caption{Finite values and family limits relevant to $\deltadag$. Constants are truncated (not rounded) to the digits shown, enough to separate consecutive rows. The last column is the previous row's value minus this row's value, rounded to four significant digits. The entry for $P^\dagger$ is written as $\gamma$ minus that rounded difference: $\gamma$ and $\delta(P^\dagger)$ differ by less than $10^{-36}$ (exact comparison in Appendix~\ref{app:data}). Among published exact numbers, the baseline below Sah's constant is $c_P$. The last row records the subsequent determination $\deltadag=\lambda$ of Ye~\cite{Ye26}.}\label{tab:constants}
 \end{table}
 
 \section{The family $P_m$}\label{sec:family}
@@ -556,19 +565,19 @@ No proof depends on this section.
 
 \section{Discussion}\label{sec:disc}
 
-\subsection*{Summary} $\alpha$ is the fully formalized main result (Lean, from the generating relations). $\beta$ is the asymmetric-cap construction with a unique maximizing pair. $\gamma$ is the smallest certified family limit. $P^\dagger$ gives the strongest finite upper bound, $\deltadag\le\delta(P^\dagger)$, certified by two agreeing exact dynamic-programming implementations. Conceptually, the core fixes the principal eigenvector, the target cap fixes the candidate limit (Corollary~\ref{cor:rankone}), and Lemma~\ref{lem:finite} makes the all-$m$ dominance check finite.
+\subsection*{Summary} $\alpha$ is the fully formalized main result (Lean, from the generating relations). $\beta$ is the asymmetric-cap construction with a unique maximizing pair. $\gamma$ is the smallest certified family limit. $P^\dagger$ gives the strongest finite upper bound among the constructions of this note, $\deltadag\le\delta(P^\dagger)$, certified by two agreeing exact dynamic-programming implementations. Conceptually, the core fixes the principal eigenvector, the target cap fixes the candidate limit (Corollary~\ref{cor:rankone}), and Lemma~\ref{lem:finite} makes the all-$m$ dominance check finite. Subsequently, Zi Ye determined the exact infimum $\deltadag=\lambda$~\cite{Ye26}, with $\lambda\in\mathbb{Q}(\sqrt{433})$ and $\lambda\notin\mathbb{Q}(\sqrt{6697})$.
 
 \subsection*{Accumulation points}
 For a finite poset, $\delta(P)$ is a ratio of two integers and hence rational. The limits $\alpha,\beta,\gamma$ are irrational: each has the form $(x-y\sqrt{6697})/z$ with integers $x,z$ and $y\neq0$, and $6697=37\cdot181$ is squarefree. Since $\delta(P_m)\to\alpha$ with every $\delta(P_m)\ne\alpha$, and the $P_m$ are indecomposable members of $\Wdag$, $\alpha$ is an accumulation point of $\{\delta(P):P\in\Wdag\}$ that is not attained; the same holds for $\beta$ and $\gamma$. This is the sense in which the infinite families carry more information than the individual finite values.
 
 \subsection*{What this does not show}
-Every value here exceeds $0.3488>1/3$. None of these constructions is a counterexample to the $1/3$--$2/3$ conjecture, and none gives a lower bound on $\delta^*$ or on $\deltadag$ (see also Section~\ref{sec:search}). The best general lower bound on $\delta^*$ remains $(5-\sqrt5)/10+\varepsilon$~\cite{ACPP26}.
+Every value here exceeds $0.3488>1/3$. None of these constructions is a counterexample to the $1/3$--$2/3$ conjecture, and none gives a lower bound on $\delta^*$ or on $\deltadag$ (see also Section~\ref{sec:search}). The matching lower bound $\deltadag=\lambda$ is the subsequent theorem of Ye~\cite{Ye26}. The best general lower bound on $\delta^*$ remains $(5-\sqrt5)/10+\varepsilon$~\cite{ACPP26}.
 
 \subsection*{Open questions}
-Determine $\deltadag$: is it a broken-rung limit in $\mathbb{Q}(\sqrt{6697})$? Can near-extremal width-two posets be reduced to such ladders (cf.\ Sah~\cite[\S5.1]{Sah21})? Which periodic cores have period blocks with the spectral structure required by Lemma~\ref{lem:finite}, and what replaces the lemma when they do not? Formalize the $\beta$ and $\gamma$ certificates in Lean.
+The question whether $\deltadag$ is a broken-rung limit in $\mathbb{Q}(\sqrt{6697})$ has been settled in the negative: Ye~\cite{Ye26} determined $\deltadag=\lambda\notin\mathbb{Q}(\sqrt{6697})$, by the preprint Theorem~1.1 and Corollary~1.3 and the accompanying Lean~4 formalization. Can near-extremal width-two posets be reduced to such ladders (cf.\ Sah~\cite[\S5.1]{Sah21})? Which periodic cores have period blocks with the spectral structure required by Lemma~\ref{lem:finite}, and what replaces the lemma when they do not? Formalize the $\beta$ and $\gamma$ certificates in Lean.
 
 \section*{Acknowledgments}
-The author thanks the AI models GPT 6 Astra, whose discussions led to the ``cap, periodic interior, mirror'' framework behind the $\alpha$ family, and GPT 6 Pro, which reviewed drafts of the manuscript and suggested the finite-certificate reformulation in Remark~\ref{rem:twogen}. The computational searches, certificate generation and recomputation, project coordination, literature search and drafting of the manuscript were carried out with the Grok Bot agent tool, and the Lean~4 formalization with the OpenAI Codex coding tool. The author takes full responsibility for the content.
+The author thanks Zi Ye for resolving the Section~\ref{sec:disc} question on $\deltadag$. The author thanks the AI models GPT 6 Astra, whose discussions led to the ``cap, periodic interior, mirror'' framework behind the $\alpha$ family, and GPT 6 Pro, which reviewed drafts of the manuscript and suggested the finite-certificate reformulation in Remark~\ref{rem:twogen}. The computational searches, certificate generation and recomputation, project coordination, literature search and drafting of the manuscript were carried out with the Grok Bot agent tool, and the Lean~4 formalization with the OpenAI Codex coding tool. The author takes full responsibility for the content.
 
 Machine checks, by family: $\alpha$ by the Lean kernel (build and axiom audit in the repository); $\beta$ and $\gamma$ by exact rational-arithmetic certificate checkers, with the tail part re-checked by the independent two-generator script; $P^\dagger$ by two agreeing exact dynamic-programming implementations.
 
